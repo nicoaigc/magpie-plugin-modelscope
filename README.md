@@ -1,4 +1,4 @@
-# msmoli — ModelScope 魔搭
+# modelscope — ModelScope 魔搭
 
 ModelScope（国内站 `modelscope.cn` / 国际站 `modelscope.ai`）的运行时插件：
 **每日签到领魔粒 + 余额查询 + OpenAI 兼容推理转发**。
@@ -19,10 +19,10 @@ ModelScope（国内站 `modelscope.cn` / 国际站 `modelscope.ai`）的运行�
 
 ### aiRouter
 
-把 `index.mjs`（以及 `manifest.json`）放进宿主的运行时插件目录，id 为 `msmoli`：
+把 `index.mjs`（以及 `manifest.json`）放进宿主的运行时插件目录，id 为 `modelscope`：
 
 ```
-plugins/runtime/msmoli/
+plugins/runtime/modelscope/
 ├── index.mjs
 └── manifest.json
 ```
@@ -30,7 +30,7 @@ plugins/runtime/msmoli/
 在 aiRouter 里可直接安装：
 
 ```
-pnpm plugin:install <本仓库路径> --id msmoli
+pnpm plugin:install <本仓库路径> --id modelscope
 ```
 
 或在管理面「插件管理 → 安装插件 → 手动上传 .mjs」上传 `index.mjs`。
@@ -96,7 +96,7 @@ api-inference.modelscope.cn  api-inference.modelscope.ai
 社区包 `magpie-plugin-msmoli` 只做签到与余额，**没有 `loader()`**，
 因此在 aiRouter 里转发不了任何请求（`prepareRuntimeDispatcher` 会返回
 `loader_returned_no_fetch`）。本插件在它的思路上补齐了转发，
-并按 aiRouter 的运行时插件契约（`MsmoliAuthPlugin` 命名导出）重写。
+并按 aiRouter 的运行时插件契约（`ModelscopeAuthPlugin` 命名导出）重写。
 
 签到链路的防护逻辑（先读基线、账单差值、不重复触碰）来自该包的实践；
 如果它后续更新了上游字段，本文件需要跟着核对。

@@ -50,7 +50,7 @@ const INTL = {
 }
 const SITES = [CN, INTL]
 
-const ID = "msmoli"
+const ID = "modelscope"
 const NAME = "ModelScope 魔搭"
 
 // 当日的魔粒发放规则。这类额度 24 小时过期，不累积。
@@ -726,7 +726,7 @@ async function balanceOf(profile, token, deadline) {
 }
 
 // ── 插件默认导出 ────────────────────────────────────────────────────
-export async function MsmoliAuthPlugin(input) {
+export async function ModelscopeAuthPlugin(input) {
   // 宿主把它的数据目录交进来（magpie 的 settings.Dir()），
   // 插件不落地任何自己的文件：凭据由宿主的 client.auth 管。
   const client = input?.client
@@ -1002,7 +1002,7 @@ function profileForSite(v) {
 
 // 同时给一个 default：宿主优先认 `{Camel}AuthPlugin` 精确命名，
 // 但 OpenCode 那边认 default，两边都能加载。
-export default MsmoliAuthPlugin
+export default ModelscopeAuthPlugin
 
 // 给宿主的测试与调试用的纯函数（不导出会被当成插件工厂）
 export const _internal = {
