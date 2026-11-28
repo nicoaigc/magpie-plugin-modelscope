@@ -1,0 +1,9 @@
+# manifest.runtime.sha256 钉死的是 index.mjs 的字节哈希。
+# Windows 默认 core.autocrlf=true checkout 会把 LF 转成 CRLF，哈希随之变化，
+# 加载器闸门② 直接 sha256_mismatch 拒绝加载。这里强制插件文件保持 LF。
+index.mjs text eol=lf
+manifest.json text eol=lf
+README.md text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf

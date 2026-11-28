@@ -1,0 +1,33 @@
+{
+  "id": "msmoli",
+  "version": "1.0.0",
+  "description": "ModelScope 魔搭（国内站 / 国际站）：每日签到领魔粒、查余额、转发 OpenAI 兼容推理",
+  "protocols": [
+    "openai_chat",
+    "anthropic_messages"
+  ],
+  "permissions": {
+    "readablePaths": [],
+    "allowedOutboundHosts": [
+      "modelscope.cn",
+      "modelscope.ai",
+      "api-inference.modelscope.cn",
+      "api-inference.modelscope.ai"
+    ],
+    "mayDecryptSecrets": false,
+    "mayReadSystemCredentials": false
+  },
+  "runtime": {
+    "kind": "esm",
+    "entry": "index.mjs",
+    "sha256": "4548aa8993bb1b244655462d4ede9b1cfed80b5dedf3949935b50d4207dfac28",
+    "providers": [
+      "msmoli"
+    ],
+    "loginHints": [
+      "在 ModelScope 控制台创建访问令牌（ms- 开头），国内站与国际站的令牌各自独立。"
+    ],
+    "files": []
+  },
+  "originalFilename": "msmoli.mjs"
+}
