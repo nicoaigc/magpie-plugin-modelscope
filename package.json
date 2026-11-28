@@ -1,0 +1,29 @@
+{
+  "name": "@nicoaigc/opencode-modelscope-auth",
+  "version": "1.0.0",
+  "description": "OpenCode & Magpie provider plugin for ModelScope 魔搭 (modelscope.cn / modelscope.ai): daily check-in for 魔粒, balance, and OpenAI-compatible inference forwarding",
+  "type": "module",
+  "main": "./opencode.mjs",
+  "exports": {
+    ".": "./opencode2.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "opencode.mjs",
+    "opencode2.mjs",
+    "README.md"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "magpie",
+    "modelscope",
+    "魔搭",
+    "msmoli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicoaigc/magpie-plugin-modelscope.git"
+  }
+}

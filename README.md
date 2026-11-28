@@ -5,7 +5,19 @@ ModelScope（国内站 `modelscope.cn` / 国际站 `modelscope.ai`）的运行�
 
 一个 provider 同时服务两个站 —— 站点是 token 的属性，不是卡片的属性。
 
-## 装法与登录
+## 两种装法
+
+### 喜鹊（magpie / OpenCode）
+
+本仓库同时是一个 npm 包，包名 `@nicoaigc/opencode-modelscope-auth`。
+`opencode.mjs` 给 OpenCode 1.x / magpie 插件宿主，`opencode2.mjs`（`exports["."]`）
+给 OpenCode 2.x。按宿主通常的插件安装方式指向本包即可。
+
+**注意**：OpenCode 2.x 的适配层没有位置承载 magpie 特有的 `usage` 与
+`checkin` 钩子——签到和余额查询在 2.x 侧不会被调用，转发照常。
+需要签到请在 magpie 1.x 宿主或 aiRouter 里装。
+
+### aiRouter
 
 把 `index.mjs`（以及 `manifest.json`）放进宿主的运行时插件目录，id 为 `msmoli`：
 
